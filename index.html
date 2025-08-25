@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>БудГід</title>
+  <style>
+    :root {
+      --banner-width: 80%;
+      --services-banner-width: 70%;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background: #003366;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1px 30px;
+      border-bottom: 1px solid blue;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header img {
+  height: 150px; /* або більше, залежно від бажаного розміру */
+  max-height: 150px;
+  object-fit: contain;
+}
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #007bff;
+    }
+
+    .banner {
+      width: var(--banner-width);
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .banner img {
+      width: 100%;
+           object-fit: contain;
+      border-radius: 8px;
+    }
+
+    #services {
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    #services h2 {
+      font-size: 28px;
+      margin-bottom: 30px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .service-card {
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .service-icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    #services .banner {
+      width: var(--services-banner-width);
+      margin: 40px auto 0;
+    }
+
+    #services .banner img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    footer {
+      background: #222;
+      color: #fff;
+      padding: 25px 20px;
+      text-align: center;
+    }
+
+    .floating-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #007bff;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      z-index: 1000;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      position: relative;
+    }
+
+    .modal-content h3 {
+      margin-bottom: 15px;
+    }
+
+    .modal-content input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .modal-content button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .close {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      :root {
+        --banner-width: 95%;
+        --services-banner-width: 90%;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav {
+        margin-top: 10px;
+      }
+
+      .service-card {
+        padding: 15px;
+      }
+
+      .service-icon {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="logo.png" alt="Логотип">
+    <nav>
+      <a href="#home">Головна</a>
+      <a href="#services">Послуги</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+  </header>
+
+  <section id="home" class="banner">
+    <img src="banner.png" alt="Головний банер">
+  </section>
+
+  <section id="services">
+    <h2>Наші послуги</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <p>Узаконення</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📄</div>
+        <p>Отримання дозволів</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📐</div>
+        <p>Технічний паспорт / БТІ</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">✅</div>
+        <p>Документи під ключ</p>
+      </div>
+    </div>
+    <div class="banner">
+      <img src="services.png" alt="Банер послуг">
+    </div>
+  </section>
+
+  <footer id="contacts">
+    <h3>Контакти</h3>
+    <p>📍 м. Київ, бульв. Лесі Українки, 26Б, офіс 203</p>
+    <p>📞 099 478 69 38</p>
+    <p>✉️ budpravokiev@gmail.com</p>
+  </footer>
+
+  <div class="floating-btn" onclick="openModal()">Хочеш замовити послугу?</div>
+
+  <div class="modal" id="orderModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h3>Залиште свої контакти</h3>
+      <form id="orderForm">
+        <input type="text" name="name" placeholder="Ваше ім'я" required>
+        <input type="tel" name="phone" placeholder="Ваш телефон" required>
+        <button type="submit">Відправити</button>
+      </form>
+      <p id="responseMessage"></p>
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      document.getElementById("orderModal").style.display = "flex";
+    }
+    function closeModal() {
+      document.getElementById("orderModal").style.display = "none";
+    }
+
+    document.getElementById("orderForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      const formData = new FormData(this);
+      fetch("sendmail.php", {
+        method: "POST",
+        body: formData
+      })
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("responseMessage").innerText = data;
+        this.reset();
+      })
+      .catch(err => {
+        document.getElementById("responseMessage").innerText = "Помилка відправки!";
+      });
+    });
+  </script>
+
+</body>
+</html>

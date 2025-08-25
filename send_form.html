@@ -1,0 +1,62 @@
+<?php
+/******************************************************
+ * Простий обробник заявки з AJAX-форми
+ * ВІДПРАВЛЯЄ ЛИСТ НА ВАШ EMAIL і повертає JSON-відповідь
+ ******************************************************/
+
+// 1) КУДИ надсилати лист:
+$TO = "kievobl.proeksp@gmail.com"; // ← ЗАМІНИ за потреби
+$SUBJECT = "Нова заявка з сайту БудПраво";
+
+// 2) Приймаємо та фільтруємо дані
+function field($name){
+  return isset($_POST[$name]) ? trim((string)$_POST[$name]) : '';
+}
+$name    = htmlspecialchars(field('name'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$phone   = htmlspecialchars(field('phone'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$email   = filter_var(field('email'), FILTER_SANITIZE_EMAIL);
+$message = htmlspecialchars(field('message'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+
+// 3) Проста валідація
+if ($name === '' || $phone === '' || $email === '') {
+  respond(false, "Будь ласка, заповніть обов'язкові поля (ім’я, телефон, email).");
+}
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+  respond(false, "Email вказано некоректно.");
+}
+
+// 4) Тіло листа
+$body = "Нова заявка з сайту БудПраво\n\n"
+      . "Ім'я: $name\n"
+      . "Телефон: $phone\n"
+      . "Email: $email\n"
+      . "Повідомлення: $message\n"
+      . "Час: " . date('Y-m-d H:i:s');
+
+// 5) Заголовки
+$headers = [];
+$headers[] = "MIME-Version: 1.0";
+$headers[] = "Content-type: text/plain; charset=UTF-8";
+$headers[] = "From: ".$email;       // можете вказати свій доменний email
+$headers[] = "Reply-To: ".$email;
+$headersStr = implode("\r\n", $headers);
+
+// 6) Відправка
+$ok = @mail($TO, $SUBJECT, $body, $headersStr);
+
+// 7) Відповідь
+if ($ok) {
+  respond(true, "Заявка надіслана.");
+} else {
+  respond(false, "Не вдалося надіслати лист. Перевірте налаштування mail() на хостингу.");
+}
+
+/* ===== Допоміжна функція JSON-відповіді ===== */
+function respond($ok, $message){
+  header('Content-Type: application/json; charset=UTF-8');
+  echo json_encode([
+    'ok' => (bool)$ok,
+    'message' => $message
+  ], JSON_UNESCAPED_UNICODE);
+  exit;
+}
